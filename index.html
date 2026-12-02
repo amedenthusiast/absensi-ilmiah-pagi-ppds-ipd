@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Absensi Ilmiah Pagi PPDS IPD</title>
+</head>
+<body>
+  <p>Membuka formulir absensi…</p>
+  <noscript>Aktifkan JavaScript agar tanggal WIB terisi otomatis.</noscript>
+  <script>
+    const tanggalWib = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+
+    const nama = new URLSearchParams(location.hash.slice(1)).get('nama')?.trim();
+    const formulir = new URL('https://docs.google.com/forms/d/e/1FAIpQLSdWydHHa7ERbHi2sBH7l_7OYE-heHnBU7J1DyQIitfFWRBSuA/viewform');
+    formulir.searchParams.set('usp', 'pp_url');
+    formulir.searchParams.set('entry.727137852', tanggalWib);
+    formulir.searchParams.set('entry.215089156', 'Peserta');
+    if (nama) formulir.searchParams.set('entry.647498786', nama);
+
+    location.replace(formulir.href);
+  </script>
+</body>
+</html>
